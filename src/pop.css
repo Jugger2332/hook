@@ -1,0 +1,77 @@
+/* ===== «выпрыгивающие» анимации и отклик на нажатие ===== */
+:root {
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);   /* пружина с лёгким перелётом */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html { -webkit-tap-highlight-color: transparent; }
+
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(0.82) translateY(10px); }
+  60%  { opacity: 1; transform: scale(1.035) translateY(-1px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes popMenu {
+  0%   { opacity: 0; transform: scale(0.86); }
+  65%  { opacity: 1; transform: scale(1.025); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes popSelect {
+  0%   { transform: scale(0.92); }
+  55%  { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+@keyframes popToast {
+  0%   { opacity: 0; transform: translateY(-16px) scale(0.9); }
+  60%  { opacity: 1; transform: translateY(3px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* окна и меню появляются с «прыжком» */
+.modal-box          { animation: popIn 0.34s var(--spring); }
+.guild-menu,
+.dev-menu           { animation: popMenu 0.24s var(--spring); transform-origin: top center; }
+.ctx-menu           { animation: popMenu 0.2s var(--spring); }
+.incoming-toast     { animation: popToast 0.4s var(--spring); }
+.profile-drawer     { animation: popMenu 0.28s var(--spring); transform-origin: top right; }
+.fs-save-bar        { animation: popIn 0.34s var(--spring); }
+
+/* отклик на нажатие: кнопка чуть «проседает» и пружинит назад */
+button, .nav-row, .fs-nav-item, .tab-pill, .status-opt, .banner-swatch,
+.guild-btn, .channel-row, .guild-menu-item, .icon-btn, .voice-ctl, .voice-tile,
+.sound-tile, .choice-card, .stream-opt, .acct-avatar-ring, .esc-circle,
+.user-dock-profile, .voice-join-btn, .call-circle-btn {
+  transition: transform 0.22s var(--spring), background-color 0.15s ease,
+              box-shadow 0.15s ease, opacity 0.15s ease, filter 0.15s ease;
+}
+button:not(:disabled):active, .nav-row:active, .fs-nav-item:active, .tab-pill:active,
+.status-opt:active, .banner-swatch:active, .guild-btn:active, .channel-row:active,
+.guild-menu-item:active, .icon-btn:active, .voice-ctl:active, .sound-tile:active,
+.choice-card:active, .stream-opt:active, .esc-circle:active, .call-circle-btn:active {
+  transform: scale(0.93);
+  transition-duration: 0.07s;
+}
+.acct-avatar-ring:active, .user-dock-profile:active, .voice-tile:active { transform: scale(0.97); transition-duration: 0.07s; }
+
+/* при наведении слегка приподнимаются */
+.guild-btn:hover, .sound-tile:hover, .choice-card:hover, .banner-swatch:hover { transform: translateY(-2px) scale(1.04); }
+.guild-btn:active, .sound-tile:active, .choice-card:active, .banner-swatch:active { transform: scale(0.92); }
+
+/* выбранный пункт «выпрыгивает» в момент выбора */
+.nav-row.active, .fs-nav-item.active, .tab-pill.active, .status-opt.active,
+.banner-swatch.active, .guild-item-wrap.active .guild-btn, .stream-opt.active {
+  animation: popSelect 0.34s var(--spring);
+}
+
+/* подсказка к загрузке картинки в профиле */
+.profile-hint { margin-top: 6px; font-size: 12px; line-height: 1.4; color: var(--text-muted); }
+.fs-save-bar.has-error .fs-save-text { color: #ffb4b6; }
+
+/* для тех, у кого включено «уменьшить движение» */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* ===== веб-версия: окно управляет браузер, своей шапки нет ===== */
+.discord-titlebar { display: none !important; }
+.settings-overlay { top: 0 !important; }
